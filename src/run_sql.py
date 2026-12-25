@@ -1,4 +1,4 @@
-"""Run every query in sql/ in order and save each result to sql/results/."""
+"""Run the SQL files in order and save each result to sql/results/."""
 import os
 from pathlib import Path
 import duckdb

@@ -1,5 +1,4 @@
--- Splits the Jan-Aug to Sep-Dec change in NPS into "more contacts were hard" (mix)
--- and "the same level of effort now scores lower" (rate). Midpoint weights, so the two sum exactly.
+-- split the NPS change into effort mix and score change within each effort level
 WITH g AS (SELECT period, effort_band, count(*) AS n, avg(nps_points) AS nps FROM scored
            WHERE period IS NOT NULL AND effort_band IS NOT NULL AND nps_score IS NOT NULL GROUP BY 1, 2),
      s AS (SELECT *, n / sum(n) OVER (PARTITION BY period) AS share FROM g),

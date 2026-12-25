@@ -1,9 +1,4 @@
-"""Clean the raw survey export into de-identified tables for SQL, the forecast and Power BI.
-
-Usage: python python/01_prepare.py "<path to raw survey csv>"
-The raw export holds free-text customer comments, so it is never committed. Only coded
-answers, a running row number and yes/no theme flags leave this script.
-"""
+"""Clean the raw survey export and write de-identified tables to data/."""
 import re, sys
 from pathlib import Path
 import pandas as pd
@@ -13,7 +8,7 @@ raw = pd.read_csv(sys.argv[1], encoding="utf-8-sig", dtype=str)
 col = lambda start: next(c for c in raw.columns if c.startswith(start))
 
 d = pd.DataFrame({"response_key": range(1, len(raw) + 1)})
-# The export writes September as "Sept", which %b does not parse. Without this, the month vanishes.
+# "Sept" does not match %b, so fix it before parsing
 d["response_date"] = pd.to_datetime(raw["DATEID"].str.replace("Sept", "Sep"), format="%d-%b-%y")
 d["week_start"] = d.response_date - pd.to_timedelta(d.response_date.dt.weekday, unit="D")
 d["finished"] = raw["Finished"].str.lower().eq("true").astype(int)
@@ -35,7 +30,7 @@ CH = {"Our website": "Website", "The mobile app": "Mobile app", "Email": "Email"
 rows = [(k, short) for k, v in zip(d.response_key, ch.fillna("")) for full, short in CH.items() if full in v]
 channels = pd.DataFrame(rows, columns=["response_key", "channel"])
 used = set(channels.response_key)
-# Blank answers are "Not answered". They are not evidence that a channel was used.
+# blanks are kept separate from "used a channel"
 d["prior_channel_use"] = ["Tried another channel" if k in used else "Phoned first" if NONE in str(v) else "Not answered"
                           for k, v in zip(d.response_key, ch)]
 

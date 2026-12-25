@@ -1,10 +1,4 @@
-"""Forecast weekly NPS and response volume eight weeks ahead.
-
-Weekly NPS rests on 4 to 120 answers, so much of its movement is sampling noise. The local
-level model is told how noisy each week is (its squared standard error) and learns only
-how fast the underlying level moves. It competes with simple baselines in a rolling-origin
-backtest, and the method with the lowest error is the one that ships.
-"""
+"""Backtest five forecast methods and forecast weekly NPS and responses eight weeks ahead."""
 import json
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -57,7 +51,7 @@ for metric, yy, rr, nn in [("NPS", y, r, n), ("Responses", w.responses.to_numpy(
     if rr is None: rr = np.full(len(yy), np.var(np.diff(yy)) / 2)
     b = backtest(yy, rr, nn); s = summarise(b, metric); scores.append(s)
     best = s.method.iloc[0]; f = methods(yy, rr, nn)[best]
-    # 80% range comes from the errors this method actually made at each horizon, pooled over neighbours
+    # 80% range from backtest errors at nearby horizons
     e = b[b.method == best]
     half = np.array([np.quantile(e[(e.horizon - h).abs() <= 1].error.abs(), 0.8) for h in range(1, H + 1)])
     half = np.maximum.accumulate(half)

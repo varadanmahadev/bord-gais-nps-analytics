@@ -1,4 +1,4 @@
--- A customer can name several channels, so channel rows overlap and do not add up.
+-- customers can pick more than one channel
 SELECT 'Any: ' || prior_channel_use AS channel, count(*) AS responses, count(nps_score) AS nps_answers, round(avg(nps_points), 1) AS nps, round(avg(easy_points), 1) AS pct_easy
 FROM scored GROUP BY 1
 UNION ALL

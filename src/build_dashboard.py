@@ -1,21 +1,18 @@
-"""Generate the Power BI project (PBIP: TMDL model + PBIR report) from the CSVs in data/.
-
-The rows are embedded in the model, the same way Power BI's "Enter data" stores them, so the
-project opens on any computer without file paths to fix.
-"""
+"""Build the Power BI project files from the tables in data/."""
 import base64, json, shutil, zlib
 from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 PB = ROOT / "powerbi"; NAME = "BordGaisNPS"
-shutil.rmtree(PB, ignore_errors=True)
 SM = PB / f"{NAME}.SemanticModel"; RP = PB / f"{NAME}.Report"
+for old in (SM, RP):
+    shutil.rmtree(old, ignore_errors=True)
 def put(p, s):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(s if isinstance(s, str) else json.dumps(s, indent=2, ensure_ascii=False), encoding="utf-8")
 
-# ---------------------------------------------------------------- data
+# data
 EASE = ["Not answered", "Extremely difficult", "Very difficult", "Slightly difficult", "Neither", "Slightly easy", "Very easy", "Extremely easy"]
 f = pd.read_csv(ROOT / "data/fact_responses.csv")
 e = f.ease_score.fillna(0).astype(int)
@@ -109,7 +106,7 @@ for n, dax, fmt in MEASURES:
 s += "\tcolumn Placeholder\n\t\tdataType: string\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: Placeholder\n\n\tpartition 'Key Measures' = m\n\t\tmode: import\n\t\tsource =\n\t\t\t\tlet\n\t\t\t\t    Source = #table(type table [Placeholder = text], {})\n\t\t\t\tin\n\t\t\t\t    Source\n"
 put(SM / "definition/tables/Key Measures.tmdl", s)
 
-# ---------------------------------------------------------------- report
+# report
 INK, MUTED, BLUE, PALE, RED, ORANGE, AQUA, GRID, CANVAS, NAVY = "#191919", "#5c6470", "#257de0", "#b9c3d0", "#ec4647", "#f47230", "#00b894", "#e6eaf0", "#f3f6fa", "#0f2742"
 lit = lambda v: {"expr": {"Literal": {"Value": v}}}
 st = lambda v: lit(f"'{v}'"); b = lambda v: lit("true" if v else "false"); n = lambda v: lit(f"{v}D"); col = lambda h: {"solid": {"color": st(h)}}

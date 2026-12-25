@@ -1,9 +1,9 @@
--- DuckDB. Paths are relative to the repository root.
+-- run from the repo root (DuckDB)
 CREATE OR REPLACE TABLE responses AS SELECT * FROM read_csv('data/fact_responses.csv', header = true);
 CREATE OR REPLACE TABLE channels  AS SELECT * FROM read_csv('data/bridge_channel.csv', header = true);
 CREATE OR REPLACE TABLE themes    AS SELECT * FROM read_csv('data/bridge_theme.csv', header = true);
 
--- NPS = % scoring 9-10 minus % scoring 0-6, among people who answered the NPS question.
+-- NPS is based only on people who answered the NPS question
 CREATE OR REPLACE VIEW scored AS
 SELECT *,
        CASE WHEN nps_score >= 9 THEN 100 WHEN nps_score <= 6 THEN -100 WHEN nps_score IS NOT NULL THEN 0 END AS nps_points,
