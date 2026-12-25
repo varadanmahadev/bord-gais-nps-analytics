@@ -1,0 +1,122 @@
+table 'Key Measures'
+	lineageTag: 8b3eacc7-c5cc-4e51-b5d2-04e7280ef6d2
+
+	measure 'Responses Count' = COUNTROWS ( Responses )
+		formatString: #,0
+		lineageTag: ad522813-d3ba-4a39-98c8-03f44e91a156
+
+	measure 'NPS Answers' = COUNT ( Responses[NPS Score] )
+		formatString: #,0
+		lineageTag: 99ecdaec-30de-4b12-8cc0-c820b53d3433
+
+	measure Promoters = CALCULATE ( COUNTROWS ( Responses ), KEEPFILTERS ( Responses[NPS Score] >= 9 ) )
+		formatString: #,0
+		lineageTag: 59b5dee6-b191-4e00-8c3d-798bdbd27e48
+
+	measure Passives = CALCULATE ( COUNTROWS ( Responses ), KEEPFILTERS ( Responses[NPS Score] IN { 7, 8 } ) )
+		formatString: #,0
+		lineageTag: 7e78f0de-8d54-4cb6-bb77-8effb0c77621
+
+	measure Detractors = CALCULATE ( COUNTROWS ( Responses ), KEEPFILTERS ( Responses[NPS Score] <= 6 && NOT ISBLANK ( Responses[NPS Score] ) ) )
+		formatString: #,0
+		lineageTag: 63fcc8d7-a237-44a2-a0fe-7b198950a6be
+
+	measure 'Detractor %' = DIVIDE ( [Detractors], [NPS Answers] )
+		formatString: 0%
+		lineageTag: 62f15b6d-7669-4082-9a54-09a7ebd6b538
+
+	measure NPS = IF ( [NPS Answers] > 0, 100 * DIVIDE ( [Promoters] - [Detractors], [NPS Answers] ) )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: b18c086f-26c7-4b16-adf7-203c118e9adc
+
+	measure 'Easy %' = DIVIDE ( CALCULATE ( COUNTROWS ( Responses ), KEEPFILTERS ( Responses[Ease Score] >= 6 ) ), COUNT ( Responses[Ease Score] ) )
+		formatString: 0%
+		lineageTag: b980115a-a3e8-4315-91a2-cc7cec151edc
+
+	measure Satisfaction = AVERAGE ( Responses[Satisfaction Score] )
+		formatString: 0.0
+		lineageTag: 235d8950-1143-4478-8ce8-4099fc5d8a42
+
+	measure 'NPS Jan-Aug' = CALCULATE ( [NPS], KEEPFILTERS ( 'Calendar'[Period] = "Jan-Aug" ) )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 0877ee41-c9bc-47e1-a4f6-dde794ce10aa
+
+	measure 'NPS Sep-Dec' = CALCULATE ( [NPS], KEEPFILTERS ( 'Calendar'[Period] = "Sep-Dec" ) )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: bb62d49d-6389-44b3-880a-48c20342f676
+
+	measure 'NPS Change' = IF ( NOT ISBLANK ( [NPS Jan-Aug] ) && NOT ISBLANK ( [NPS Sep-Dec] ), [NPS Sep-Dec] - [NPS Jan-Aug] )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 45f08579-c5e5-4e2f-a7d2-141cc3f93c1a
+
+	measure 'Share of Detractors' = DIVIDE ( [Detractors], CALCULATE ( [Detractors], ALLSELECTED ( Responses[Ease], Responses[Ease Order] ) ) )
+		formatString: 0%
+		lineageTag: 328d31e9-8b69-44f4-bcb1-388922755771
+
+	measure 'Reason Impact' = VAR AllNps = CALCULATE ( [NPS], ALLSELECTED ( Responses[Contact Reason] ) ) VAR AllN = CALCULATE ( [NPS Answers], ALLSELECTED ( Responses[Contact Reason] ) ) RETURN IF ( [NPS Answers] > 0, ( [NPS] - AllNps ) * DIVIDE ( [NPS Answers], AllN ) )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: bb491b8a-dc6f-45de-a63e-14566504ef20
+
+	measure 'Detractors Mentioning' = DIVIDE ( [Detractors], CALCULATE ( [Detractors], REMOVEFILTERS ( Themes ), Responses[Has Comment] = 1 ) )
+		formatString: 0%
+		lineageTag: bddbc57a-3041-4730-ab4f-c0a26d255654
+
+	measure 'Promoters Mentioning' = DIVIDE ( [Promoters], CALCULATE ( [Promoters], REMOVEFILTERS ( Themes ), Responses[Has Comment] = 1 ) )
+		formatString: 0%
+		lineageTag: e197d1e5-ac6c-4b0f-9e93-c6de5c0b48b0
+
+	measure 'Weekly NPS' = SUM ( Outlook[Weekly] )
+		formatString: +0;-0;0
+		lineageTag: dc6a2edf-740a-4579-83f2-a4560933ac9c
+
+	measure '4-week average' = SUM ( Outlook[Average4] )
+		formatString: +0;-0;0
+		lineageTag: d698c3ee-3de8-423b-a60d-e1e92fcf4987
+
+	measure Forecast = SUM ( Outlook[Expected] )
+		formatString: +0;-0;0
+		lineageTag: caecf0ba-72e0-48bc-bf96-a6e9e087d13e
+
+	measure 'Low (80%)' = SUM ( Outlook[Low] )
+		formatString: +0;-0;0
+		lineageTag: 6effef45-0415-45c4-a0b2-44e93754248c
+
+	measure 'High (80%)' = SUM ( Outlook[High] )
+		formatString: +0;-0;0
+		lineageTag: 4665fdd7-6721-415e-b741-32bfa24d90da
+
+	measure 'Actual responses' = SUM ( Outlook[Actual] )
+		formatString: #,0
+		lineageTag: acec9c5f-d950-44c3-b044-9fc2bae35276
+
+	measure 'Forecast responses' = SUM ( Outlook[ExpectedResponses] )
+		formatString: #,0
+		lineageTag: b6c5e3e4-4c48-440e-ae1b-68441a19857c
+
+	measure 'Average miss' = SUM ( Backtest[Error] )
+		formatString: 0.0
+		lineageTag: 9f1bb951-8a43-44df-b7aa-5f63f5c0fcd2
+
+	measure 'NPS Colour' = IF ( [NPS] < 0, "#ec4647", "#257de0" )
+		isHidden
+		lineageTag: 67c8f1f6-d05f-40a0-ab0f-039bedb630a5
+
+	measure 'Impact Colour' = IF ( [Reason Impact] < 0, "#ec4647", "#257de0" )
+		isHidden
+		lineageTag: 93c51695-b9e0-4cd5-acb3-ab47ccfe9c37
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 3ea3540a-102e-40e5-a3ac-b3f4fadea98a
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+

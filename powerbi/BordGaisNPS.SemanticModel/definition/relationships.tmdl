@@ -1,0 +1,14 @@
+relationship responses_calendar
+	fromColumn: Responses.Date
+	toColumn: Calendar.Date
+
+relationship channels_responses
+	crossFilteringBehavior: bothDirections
+	fromColumn: Channels.'Response Key'
+	toColumn: Responses.'Response Key'
+
+relationship themes_responses
+	crossFilteringBehavior: bothDirections
+	fromColumn: Themes.'Response Key'
+	toColumn: Responses.'Response Key'
+

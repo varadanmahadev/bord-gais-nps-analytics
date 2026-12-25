@@ -1,0 +1,11 @@
+# Raw survey export and anything holding customers' written comments
+*Consumer*CES*NPS*.csv
+raw/
+# Local Power BI state
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+# Local clutter
+__pycache__/
+*.zip
+*.tgz
+_to_delete/

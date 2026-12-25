@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BordGaisNPS"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8e90f67e-2b1d-44f4-8f91-e7657373e2c0"
+  }
+}

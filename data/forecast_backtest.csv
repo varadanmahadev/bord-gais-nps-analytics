@@ -1,0 +1,11 @@
+metric,method,mean_abs_error,bias,forecasts
+NPS,13-week straight line,13.63,-0.78,164
+NPS,Average of last 4 weeks,14.5,-6.4,164
+NPS,Local level model,15.09,-10.23,164
+NPS,Last week repeated,17.36,-3.53,164
+NPS,Average of all weeks,18.9,-17.02,164
+Responses,13-week straight line,12.99,0.48,164
+Responses,Average of last 4 weeks,13.32,-8.36,164
+Responses,Local level model,13.4,-7.19,164
+Responses,Last week repeated,15.92,-5.75,164
+Responses,Average of all weeks,16.57,-14.56,164

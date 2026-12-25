@@ -1,0 +1,15 @@
+{
+  "NPS": {
+    "method": "13-week straight line",
+    "mean_abs_error": 13.6,
+    "underlying_level_now": -2.2,
+    "level_80": [
+      -9.3,
+      4.8
+    ]
+  },
+  "Responses": {
+    "method": "13-week straight line",
+    "mean_abs_error": 13.0
+  }
+}

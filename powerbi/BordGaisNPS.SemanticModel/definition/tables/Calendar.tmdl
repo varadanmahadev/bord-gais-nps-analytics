@@ -1,0 +1,54 @@
+table Calendar
+	lineageTag: 4560b8b6-2262-44bf-8ea4-a060366b5305
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: 5693eb00-3541-4733-b2fd-f0ca96ae189e
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Month
+		dataType: string
+		lineageTag: 62e62a35-39b7-4737-829a-255f5406f5c0
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Number'
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		lineageTag: 8807df28-3747-4e88-9648-d81013b243fd
+		summarizeBy: none
+		sourceColumn: Month Number
+
+	column Quarter
+		dataType: string
+		lineageTag: 616813c6-4de4-49dd-bd43-0ac159daafac
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 7c7c6f0b-e9fc-4260-abdd-b936eb12f2bb
+		summarizeBy: none
+		sourceColumn: Week Start
+
+	column Period
+		dataType: string
+		lineageTag: ee4225b4-0537-46d7-805a-1f7dbac236b0
+		summarizeBy: none
+		sourceColumn: Period
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("pdxNixw3EIfxr2L27AFVlV6PhpBDIAlLjsYHxyy5hMSEOJBvn52eHo2zllo7T8GyWkb922HgLxUt9ej9+wcNmk5Bnn8e3r55+OHjH+dm+/tx+/3cH0+iJwt7/+ndl98ePrx98xVVTo3TyGniNE/p//sHtHBaOW2YSuBUOFVO7Zj2/gGNnCZOM6eF08ppw1QXadL5oFPhVDk1TiOnidPM6SJNvX9AK6cNUwucCqS6F8nvn37drr+PKqd2RPVWRAc0cpo4zZwWTiunDdNLkZxTCXMqnCqnxmnkNHGaOV2kSeaDTiqnDVMNnAqnyqlxukhTL6IDmjjNnBZOK6S215wfP/51buw+qpzaEbX5jGh7zWE0cZo5LZxWThumlxlvTqczou01h1Hl1DiNnCZOM6eLNE1nRNtrDqMNUw2cCqfKqXG6SNPBjKiJ08xp4bRy2jC1wOkiTf3G7SWNe5F893mj2zs86mupcmqcRk4Tp5nTckTjbXVzQCunDdPLFM2ocKqcGqfxmEqc08Rp5rRwWjltmGrgdJEmnQ86VU6N08hp4jRzWjhdpKmvbg5ow9QCpKnfDv57btJ9VDk1TiOn6Yim2z7egGZOC6eV04bp9XaQUOFUj2nfxxtQ4zRymjjNnBZOK6eLNPV9vG+pBk6FU+XUOI2cJk4XadI8p4XTymnD1AKnAmm+PszyZdviy/dRPaL59rDLgBqnkdPEaea0cFo5bQvapnRfsUNUOFVOjdPIaeJ0kSaZDzopnFZOG6YaOBVOldNFmtTmNHKaOM2cFk4rpw1TW6Rp+jxi6ZXu93Ozfe5Hey1VTo3TyGniNHNajmiZL8uVXukIbZheKx2hwqlyapzGYzpdliu90hGaOS2cVk4bpho4XaRpuixXeqUj1DiNnCZOM6eF00WapstypVc6QC1wKpDW6+7g88vPTb2PKqfGaTyi9fbdhwFNnGZOC6eV04bpvjuIqBxTkTlVTo3TyGniNHNaOF2kSeaDThqmGjgVTpVT4zRyukiTpjnNnBZOK6cNUwucCqRtL5K/PH0+N+0l/ar/9N3TpxdUOTVOI6eJ08xp4bQuaJ3ThumlSDIqnCqnxmnkdJGm3j+gmdPCaeW0YaqBU+F0kabeP6DGaeQ0cZo5LZxWThdp6v3fUguMStjn2Z8//b19AXD7P4/xtVYd1hw2Omxy2Hxk+wVjWxy2Omzj9nI5tOKw6rC2sL0sDmx02OSw2WGLw1aHbdzqKle9Og6sOKw6rDlsdNjksNlhV7nqRXJgq8M2bi04rFB7PS7mpz//2azcZ9Vh7dDK7YZyYKPDJofNDlsctjps4/YSpQMrYW7FYdVhzWGjwyaHzQ67ypXMx6BUh23canBYcVh1WHPYVa76XebAJofNDlsctjps49YCtdcTYc4vn62+tDpd1JPrkTDQmsNGh00Omx22OGxd2Tq3jdvL9AutOKw6rDlsdNhVrmZLfHI9IAba4rDVYRu3GhxWHHaVq9lKn1zPiYE2Omxy2OywxWGrw65yNV3rux57Ca3cZz/8Bw==", BinaryEncoding.Base64), Compression.Deflate)), type table [#"Date" = nullable text, #"Month" = nullable text, #"Month Number" = nullable text, #"Quarter" = nullable text, #"Week Start" = nullable text, #"Period" = nullable text]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Date", type date}, {"Month", type text}, {"Month Number", Int64.Type}, {"Quarter", type text}, {"Week Start", type date}, {"Period", type text}}, "en-US")
+				in
+				    Typed
+

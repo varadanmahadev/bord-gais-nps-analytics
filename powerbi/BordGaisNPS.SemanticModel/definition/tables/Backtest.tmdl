@@ -1,0 +1,25 @@
+table Backtest
+	lineageTag: f1936ae9-8bbc-4bde-b4ff-b003ca152992
+
+	column Method
+		dataType: string
+		lineageTag: 959e2d78-b2ff-4e67-9d49-47becbfd242c
+		summarizeBy: none
+		sourceColumn: Method
+
+	column Error
+		dataType: double
+		isHidden
+		lineageTag: d9349ed3-aba5-4629-b0e1-5ab1047338dd
+		summarizeBy: none
+		sourceColumn: Error
+
+	partition Backtest = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCi4pSsxMzyhRyMnMS1XSUVAyNNYzM1aK1VGIVjLRLc9WyE1NzAOLm+iZQoR98pMTcxRyUstSc8ASpnoGllCZxOIShfLU1GywuLmesRlEPDI1sQhhkIUeUHksAA==", BinaryEncoding.Base64), Compression.Deflate)), type table [#"Method" = nullable text, #"Error" = nullable text]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Method", type text}, {"Error", type number}}, "en-US")
+				in
+				    Typed
+

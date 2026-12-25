@@ -1,0 +1,68 @@
+table Outlook
+	lineageTag: 8c378343-9a85-4755-be7d-bcfd645432d6
+
+	column Week
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: f2ad108d-76a0-49e5-b1fb-a7cddafe3c0e
+		summarizeBy: none
+		sourceColumn: Week
+
+	column Weekly
+		dataType: double
+		isHidden
+		lineageTag: 92737496-ca0e-47b9-8643-7071bd8016db
+		summarizeBy: none
+		sourceColumn: Weekly
+
+	column Average4
+		dataType: double
+		isHidden
+		lineageTag: 97932ee3-c96d-4b9c-b446-06f8c5dd921b
+		summarizeBy: none
+		sourceColumn: Average4
+
+	column Actual
+		dataType: int64
+		isHidden
+		lineageTag: fbc37487-a58b-4d20-aa5f-66ad1183d29d
+		summarizeBy: none
+		sourceColumn: Actual
+
+	column Expected
+		dataType: double
+		isHidden
+		lineageTag: e2f887ca-382d-4301-99e0-f31bb702f728
+		summarizeBy: none
+		sourceColumn: Expected
+
+	column Low
+		dataType: double
+		isHidden
+		lineageTag: 74968497-943b-4555-9b4d-eebfdf48e434
+		summarizeBy: none
+		sourceColumn: Low
+
+	column High
+		dataType: double
+		isHidden
+		lineageTag: 205081e6-925e-4807-aed5-21c960a36385
+		summarizeBy: none
+		sourceColumn: High
+
+	column ExpectedResponses
+		dataType: double
+		isHidden
+		lineageTag: f6d916a9-6a1e-4ab5-a425-a9f5a1e98421
+		summarizeBy: none
+		sourceColumn: ExpectedResponses
+
+	partition Outlook = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("lVdbTiNBDLwKmm/aarunX2dB3ADt395/PXY5EFYjORIKE0hV+1Gudj4+DqnSS+VSx/H+dvCmcT4/nNc//vz9+vr/9fP97ZuA2/VxWdSnPTBNe8jipV6fLjxoOEElsZhmEm+o1ah5IBIJ1AxeSjVYJQtDJp09fbgUDpSBZNDc10OXJDwybhayNFpssY+VI5ATBKuh+G168i1D0JA9n8TRfs+fjTlB4BW4cPZbZWAPeyThIZohgbcK7uTxKMBDfVoJxC85gmYF1/wZeVQLZPcM/Cx1on7DCzmjg7xyBF73k8nSlpPEC9FrDi92XKvUGQTOuCSJX6j7npBw9wDOVADXj+HonCFhx/PI4dk+Lj3GVlvplsQzSbAjA38II0lH4HajETQQoam5AEZxxagGd0cLhhe1jiSBB97hHmph4n+pNUfAI6ZYMAXbi8mSIxBLvXGoSODB6RSa2UAnjh7Ag1NTMDFGaqMrxskSWWcOzmGfA0PY1gsKmBgiPRZ1b48GSJLAzhskHfhlkWzOwJfOIapWIQQX0Jw5uHuX7PC+QS+dblZ1qOwHTnc17JqDe84d968WseMKSlno1jvcHXi7bwhVT/5Mwhd6j56r9vmF4dmFLf7SYoNgXIFr5PBu2EqDCEqjOV4i2Bja6ptIc/ROoLligROyopeOCc4pV+FY30L6i/xG3TMHl/pje9LeuYONmkTPKB3sw973jHCYsbuod7nZIIgxc2hfXFS9aPf3BrqS5/vugmMveDMlpHY3hXuhtWOuYO2E5zFTjRfMjarN560smpJ2jQvvY0YmND0ePeg5tE9NJB8Xzlw59M12dpRJnpWu1AtWavoeKtDjmWLfUng91Q8fbmwUuqM8KIZ99+k3FMsP1eWQ4mY9Xdf6/omC7xLBQlya4CpEIl3XhF8Ud4molXFYU3ijf724qvTEIeOeYwfHBgd7n3Xd+cEhpd6lwgxzaSdhM/JVqav2fnHc5iIEm+3oSkU9LvLPz38=", BinaryEncoding.Base64), Compression.Deflate)), type table [#"Week" = nullable text, #"Weekly" = nullable text, #"Average4" = nullable text, #"Actual" = nullable text, #"Expected" = nullable text, #"Low" = nullable text, #"High" = nullable text, #"ExpectedResponses" = nullable text]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Week", type date}, {"Weekly", type number}, {"Average4", type number}, {"Actual", Int64.Type}, {"Expected", type number}, {"Low", type number}, {"High", type number}, {"ExpectedResponses", type number}}, "en-US")
+				in
+				    Typed
+
